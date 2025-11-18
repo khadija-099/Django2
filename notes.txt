@@ -1,0 +1,187 @@
+pip install virtualenv
+python -m venv env
+source env/scripts/activate
+deactivate
+pip freeze  #it will list down all the pkgs that are installed in our system
+source env/scripts/activate
+pip install django
+pip freeze #django will be listed
+deactivate
+pip freeze #other pkgs will be seen
+
+django-admin startproject myfirstproject
+python manage.py runserver
+python manage.py startapp <appname> #creating a new in the project user
+
+for creating super user
+python manage.py createsuperuser
+for changing pass
+pyhton manage.py changepassword  <your username>
+python manage.py migrate
+for creating tables
+pyhton manage.py makemigrations
+
+
+project level file structure:
+packaage -> collection of modules -> collection of functions, classes, variables 
+importing functions from one file to another happens coz of this __init__.py file 
+
+wsgi(web server gateway interface).py concerns with the wsgi server  used for deploying our application on the production server like apache, nginx(server interaction with applications) 
+
+asgi(asynchronous server gateway interface).py
+urls.py (universal resource locator) contians all the endpoints that we should have for our website, used to provide me the address of the resources such as images, web pages, websites,
+etc 
+
+settings.py -> for adding all the configurations for our django project
+
+app level file structure:
+__init__.py -> python packege
+admin.py -> used to display our models into our django admin panel , django by default gives the admin-panel where the basic curd operations are managed
+
+models.py -> contians the essential fields and beahviours of the data that are being stored in the database, in fact we create database tables and fields by writing the model classes in this file 
+
+
+
+
+getting root directory dynamically -> BASE_DIR = Path(__file__).resolve().parent.parent
+development/local server
+
+
+allowed hosts:
+in this allowed
+host you enter the domain names of your
+website where you want to run your project 
+if you keep it
+2:48
+blank on the development server you will
+2:50
+not receive any errors but in the
+2:52
+production server you must actually put
+2:54
+your IP address I mean the server IP
+2:57
+address or the domain name otherwise you
+2:59
+cannot run this project
+
+
+installed apps:
+an app is
+3:01
+actually a package with Django modules
+3:04
+these modules are used to perform
+3:06
+business logic all right a Django
+3:09
+project can have multiple apps with
+3:11
+these multiple apps you can create
+3:13
+reusable components based on what type
+3:16
+of logic you are writing okay we have
+3:18
+not created any apps yet but we'll
+3:21
+definitely create one in the next
+3:22
+lecture but whenever you create an app
+3:24
+in the Django project you must register
+3:27
+that app name in this installed apps
+
+
+
+MIDDLEWARE:
+
+3:36
+middleware is used to perform the
+3:39
+various functions in your application
+3:40
+these functions can be security sessions
+3:44
+form production and authentication Etc
+3:46
+okay so Django provides various inbuilt
+3:50
+middlewares and it also allows us to
+3:53
+create our own custom middlewares
+
+
+
+ROOT_URL_CONFIG:
+here you don't need to
+4:27
+actually write the file name it is
+4:29
+actually saying that inside the myfirst project
+4:32
+folder we have a module called URLs okay
+
+
+
+templates:
+hen templates
+4:37
+this configuration is responsible for
+4:40
+rendering the front end templates
+4:42
+all right so this configuration tells
+4:44
+Django that from where the wsga
+4:47
+application should run
+
+
+
+WSGI_APPLICATION: 
+ my FIRST PROJECT dot
+4:51
+wsgi dot application this actually means
+4:55
+that inside the my site package
+4:58
+we have a module called wsgi this is the
+5:02
+one and inside that wsga module we have
+5:06
+something called application 
+
+
+DATABASES:
+hen we have this
+5:24
+databases all right as you know this is
+5:26
+the default SQL ad3 database
+5:28
+configuration we can always edit this
+5:30
+configuration to use MySQL or postgres
+5:33
+or any other database right by default
+5:35
+we use sqlite3 database 
+
+
+
+AUTH_PASSWORD_VALIDATORS:
+auth password validators these are the
+5:41
+built-in password validators comes with
+5:43
+the Django by default okay so these
+5:46
+validators are used to check the
+5:49
+strength of the user's password
+
+
+
+
